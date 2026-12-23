@@ -1,0 +1,27 @@
+# Ticket 0004. Run on DC01.
+PS> Get-Service DHCPServer | Format-Table Name, Status
+
+Name        Status
+----        ------
+DHCPServer Running
+
+PS> Get-DhcpServerv4Scope | Format-Table ScopeId, Name, State, StartRange, EndRange
+
+ScopeId    Name   State    StartRange   EndRange
+-------    ----   -----    ----------   --------
+10.10.10.0 Office Inactive 10.10.10.100 10.10.10.150
+
+PS> Get-DhcpServerv4ScopeStatistics | Format-Table ScopeId, Free, InUse, PercentageInUse
+
+ScopeId    Free InUse PercentageInUse
+-------    ---- ----- ---------------
+10.10.10.0    0     0               0
+
+PS> Set-DhcpServerv4Scope -ScopeId 10.10.10.0 -State Active
+
+PS> Get-DhcpServerv4Scope | Format-Table ScopeId, Name, State
+
+ScopeId    Name   State
+-------    ----   -----
+10.10.10.0 Office Active
+

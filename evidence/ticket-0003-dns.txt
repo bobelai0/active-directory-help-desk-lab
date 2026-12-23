@@ -1,0 +1,32 @@
+# Ticket 0003. Run on WS01.
+PS> ipconfig /all | Select-String "DHCP Enabled|IPv4|DHCP Server|DNS Servers"
+
+   DHCP Enabled. . . . . . . . . . . : Yes
+   IPv4 Address. . . . . . . . . . . : 10.10.10.100(Preferred)
+   DHCP Server . . . . . . . . . . . : 10.10.10.10
+   DNS Servers . . . . . . . . . . . : 10.10.10.99
+
+PS> Resolve-DnsName dc01.mapleridge.test -Server 10.10.10.10 | Format-Table Name, Type, IPAddress
+
+Name                 Type IPAddress
+----                 ---- ---------
+dc01.mapleridge.test    A 10.10.10.10
+
+PS> Get-NetAdapter | Set-DnsClientServerAddress -ResetServerAddresses
+
+PS> Clear-DnsClientCache
+
+PS> ipconfig /all | Select-String "DNS Servers"
+
+   DNS Servers . . . . . . . . . . . : 10.10.10.10
+
+PS> Resolve-DnsName tickets.mapleridge.test | Format-Table Name, Type, NameHost, IPAddress
+
+Name                     Type NameHost              IPAddress
+----                     ---- --------              ---------
+tickets.mapleridge.test CNAME ost01.mapleridge.test
+ost01.mapleridge.test       A                       10.10.10.20
+
+PS> Test-ComputerSecureChannel
+True
+

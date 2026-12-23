@@ -1,0 +1,20 @@
+# Ticket 0001. Checked and unlocked with npark's account (Help Desk group).
+PS> Get-ADUser mholt -Properties LockedOut, BadLogonCount | Format-List SamAccountName, Enabled, LockedOut, BadLogonCount
+
+SamAccountName : mholt
+Enabled        : True
+LockedOut      : True
+BadLogonCount  : 5
+
+PS> Get-WinEvent -FilterHashtable @{LogName="Security"; Id=4740} -MaxEvents 1 | ForEach-Object { "account: $($_.Properties[0].Value)  caller computer: $($_.Properties[1].Value)" }
+account: mholt  caller computer: WS01
+
+PS> Unlock-ADAccount mholt -Credential $nina -ErrorAction Stop
+
+PS> Get-ADUser mholt -Properties LockedOut, BadLogonCount | Format-List SamAccountName, Enabled, LockedOut, BadLogonCount
+
+SamAccountName : mholt
+Enabled        : True
+LockedOut      : False
+BadLogonCount  : 0
+
