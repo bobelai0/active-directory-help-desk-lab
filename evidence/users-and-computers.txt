@@ -1,0 +1,29 @@
+== users
+
+SamAccountName Department Title                Enabled Groups
+-------------- ---------- -----                ------- ------
+agrant         Accounting Bookkeeper              True Accounting Staff
+kwhitlock      Accounting Accounting Manager      True Accounting Staff
+tbecker        Accounting Accounts Payable        True Accounting Staff
+npark          IT         Help Desk Technician    True Help Desk, IT Staff
+rcole          IT         IT Manager              True IT Staff
+dvance         Sales      Sales Rep               True Sales Staff
+lortega        Sales      Inside Sales           False
+mholt          Sales      Sales Manager           True Sales Staff
+pnair          Sales      Sales Rep               True Sales Staff
+
+== computers
+
+Name IPv4Address  DistinguishedName
+---- -----------  -----------------
+DC01 10.10.10.10  CN=DC01,OU=Domain Controllers,DC=mapleridge,DC=test
+WS01 10.10.10.100 CN=WS01,OU=Workstations,OU=MapleRidge,DC=mapleridge,DC=test
+WS02 10.10.10.101 CN=WS02,OU=Workstations,OU=MapleRidge,DC=mapleridge,DC=test
+
+== leases
+
+IPAddress    HostName             AddressState
+---------    --------             ------------
+10.10.10.100 WS01.mapleridge.test Active
+10.10.10.101 WS02.mapleridge.test Active
+

@@ -1,0 +1,17 @@
+# Read back with Get-GPOReport after 05-group-policy.ps1
+
+MR Password Policy (linked to mapleridge.test)
+LockoutBadCount = 5
+LockoutDuration = 15
+MaximumPasswordAge = 90
+MinimumPasswordAge = 1
+MinimumPasswordLength = 12
+PasswordComplexity = true
+PasswordHistorySize = 10
+ResetLockoutCount = 15
+
+MR Drive Maps (linked to the Staff OU)
+S: \\dc01\Sales filter: MAPLERIDGE\Sales Staff
+S: \\dc01\Accounting filter: MAPLERIDGE\Accounting Staff
+S: \\dc01\IT filter: MAPLERIDGE\IT Staff
+P: \\dc01\Public filter:

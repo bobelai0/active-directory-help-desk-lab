@@ -1,0 +1,60 @@
+# New-LabUsers.ps1 -WhatIf
+What if: Performing the operation "Create user in Sales" on target "mholt".
+What if: Performing the operation "Create user in Sales" on target "dvance".
+What if: Performing the operation "Create user in Sales" on target "pnair".
+What if: Performing the operation "Create user in Sales" on target "lortega".
+What if: Performing the operation "Create user in Accounting" on target "kwhitlock".
+What if: Performing the operation "Create user in Accounting" on target "tbecker".
+What if: Performing the operation "Create user in Accounting" on target "agrant".
+What if: Performing the operation "Create user in IT" on target "rcole".
+What if: Performing the operation "Create user in IT" on target "npark".
+count after whatif: 0
+
+# New-LabUsers.ps1 (temporary passwords taken out)
+mholt      Sales       ********
+dvance     Sales       ********
+pnair      Sales       ********
+lortega    Sales       ********
+kwhitlock  Accounting  ********
+tbecker    Accounting  ********
+agrant     Accounting  ********
+rcole      IT          ********
+npark      IT          ********
+
+# New-LabUsers.ps1 run again
+mholt already exists, skipping
+dvance already exists, skipping
+pnair already exists, skipping
+lortega already exists, skipping
+kwhitlock already exists, skipping
+tbecker already exists, skipping
+agrant already exists, skipping
+rcole already exists, skipping
+npark already exists, skipping
+count: 9
+
+# New-LabUsers.ps1 with a CSV that has bad rows in it
+No OU for department 'Marketing', skipping tone
+Skipping a row with missing info: "","Two","ttwo","Sales","None"
+mholt already exists, skipping
+
+# Disable-LabUser.ps1 lortega -WhatIf
+What if: Performing the operation "Disable, remove from groups and move to Disabled Users" on target "lortega".
+
+# Disable-LabUser.ps1 lortega
+SamAccountName    : lortega
+Enabled           : False
+Description       : Disabled. Was in: Sales Staff
+GroupsLeft        : 0
+DistinguishedName : CN=Luis Ortega,OU=Disabled Users,OU=MapleRidge,DC=mapleridge,DC=test
+
+# Disable-LabUser.ps1 with names it should refuse
+nobody -> Cannot find an object with identity: 'nobody' under: 'DC=mapleridge,DC=test'.
+Administrator -> Administrator is not in the Staff OU, so I'm not changing it.
+lortega -> lortega is not in the Staff OU, so I'm not changing it.
+
+# Setup scripts run a second time
+02-setup-dhcp rerun errors: 0
+03-create-ous-groups rerun errors: 0
+04-shares rerun errors: 0
+05-group-policy rerun errors: 0

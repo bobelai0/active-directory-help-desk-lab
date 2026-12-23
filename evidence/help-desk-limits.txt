@@ -1,0 +1,9 @@
+# Things npark should NOT be able to do. $x is a random password.
+PS> Set-ADAccountPassword Administrator -Reset -NewPassword $x -Credential $nina -ErrorAction Stop
+ERROR: Access is denied
+PS> Add-ADGroupMember "IT Staff" mholt -Credential $nina -ErrorAction Stop
+ERROR: Insufficient access rights to perform the operation
+PS> Disable-ADAccount dvance -Credential $nina -ErrorAction Stop
+ERROR: Insufficient access rights to perform the operation
+PS> New-ADUser testuser -Credential $nina -ErrorAction Stop
+ERROR: Access is denied

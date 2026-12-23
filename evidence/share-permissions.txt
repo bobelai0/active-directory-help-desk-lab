@@ -1,0 +1,13 @@
+# Tried to list each share and write a test file as three different users.
+mholt      Sales       read ok      write ok
+mholt      Accounting  read denied  write denied
+mholt      IT          read denied  write denied
+mholt      Public      read ok      write ok
+tbecker    Sales       read denied  write denied
+tbecker    Accounting  read ok      write ok
+tbecker    IT          read denied  write denied
+tbecker    Public      read ok      write ok
+npark      Sales       read denied  write denied
+npark      Accounting  read denied  write denied
+npark      IT          read ok      write ok
+npark      Public      read ok      write ok
