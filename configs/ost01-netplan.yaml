@@ -1,0 +1,10 @@
+# /etc/netplan/60-lab.yaml on OST01
+# enp0s3 (NAT, only used for apt) is left to the installer's config. This is the lab side.
+network:
+  version: 2
+  ethernets:
+    enp0s8:
+      addresses: [10.10.10.20/24]
+      nameservers:
+        addresses: [10.10.10.10]
+        search: [mapleridge.test]
